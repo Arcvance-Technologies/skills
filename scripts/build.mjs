@@ -25,9 +25,9 @@ export const ADD = 'npx skills@latest add arcvance/skills';
 
 // The groups people see in the list, in marketplace.json. The names are sorted there by the skills command.
 export const GROUPS = [
-  { name: 'build-a-product', description: 'From one sentence to tested code, run by Arc Pilot, and a look back afterwards.', skills: ['arcvance', 'retro'] },
+  { name: 'build-a-product', description: 'Client projects and new ideas, from the first sentence to live, run by Arc Pilot, and a look back afterwards.', skills: ['arcvance', 'retro'] },
   { name: 'check-and-launch', description: 'Leaked keys, code audit, launch, monthly care and accessibility.', skills: ['arcvance-secure', 'arcvance-audit', 'arcvance-launch', 'arcvance-care', 'arcvance-access'] },
-  { name: 'everyday-tools', description: 'Fix a bug, test a plan, explain simply, ask somebody else, write a quotation.', skills: ['arcvance-fix', 'grill', 'explain', 'questionnaire', 'arcvance-quote'] },
+  { name: 'everyday-tools', description: 'Fix a bug, design a system, get engineering advice, test a plan, explain simply, ask somebody else, write a quotation.', skills: ['arcvance-fix', 'arcvance-engineer', 'arcvance-system-design', 'grill', 'explain', 'questionnaire', 'arcvance-quote'] },
   { name: 'get-found', description: 'SEO, AEO and GEO: be found in search, be the answer, be named by AI assistants, and write the missing pages.', skills: ['arcvance-seo', 'arcvance-aeo', 'arcvance-geo', 'arcvance-content'] },
 ];
 export const SKILLS = GROUPS.flatMap((g) => g.skills);
@@ -100,6 +100,9 @@ function hooks() {
       for (const h of e.hooks) out.push('        - type: command', `          command: ${JSON.stringify(h.command.replace('${CLAUDE_PLUGIN_ROOT}/skills/arcvance/', '${CLAUDE_PROJECT_DIR}/.claude/skills/arcvance/files/arcvance/'))}`, `          timeout: ${h.timeout}`);
     }
   }
+  // Works for a copy in the project and for one in the home folder.
+  // For client projects: stops edits of approved files, and asks before anything leaves the computer.
+  out.push('  PreToolUse:', '    - matcher: "Write|Edit|MultiEdit|NotebookEdit|Bash"', '      hooks:', '        - type: command', `          command: ${JSON.stringify('for d in "${CLAUDE_PROJECT_DIR}" "$HOME"; do f="$d/.claude/skills/arcvance/files/arc-deliver/scripts/deliver.mjs"; if [ -f "$f" ]; then exec node "$f" hook; fi; done')}`, '          timeout: 10');
   return out;
 }
 

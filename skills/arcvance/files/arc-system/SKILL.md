@@ -19,7 +19,7 @@ Follow `references/grilling.md`: draft the tree, never ask twice, look up what y
 
 ## Design
 
-Start from the simplest shape that works: one application with clear modules, and one database. Each extra part needs a number that justifies it.
+Start from the simplest shape that works: one application with clear modules, and one database. Each extra part needs a number that justifies it. For a part you do add (cache, queue, search, files, real time, tenants) read its practice in `engineering/system-design.md`, and `engineering/api-design.md` for the contract, in the arcvance skill's `references`.
 
 1. **Load**: turn users into requests per second, at average and peak, and storage per year. Show the sums.
 2. **Parts and data flow**: one mermaid diagram.

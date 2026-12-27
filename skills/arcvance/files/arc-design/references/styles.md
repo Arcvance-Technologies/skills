@@ -21,7 +21,7 @@ By who uses it and for what, not by taste. The client's colour goes in with `--p
 
 ## Which structure
 
-The three shown together use different themes, main colours of different families (say green, blue and a warm one) **and** different structures. They show the same things (what is offered, prices, free times), so the owner compares looks and not contents. `data-photo` places fill at most a quarter of a picture until real photos are in `design/images/`: grey boxes lose every comparison.
+The five shown together use five different themes, main colours of different families (say green, blue, red, violet and a near black; `--primary` moves one that is too close) **and** five different arrangements of the same screen: two of the structures below may repeat only when what comes first differs. Two or three fit the product well, one is safe, one is bolder than they expect. They show the same things (what is offered, prices, free times), so the owner compares looks and not contents. `data-photo` places fill at most a quarter of a picture until real photos are in `design/images/`: grey boxes lose every comparison.
 
 - **Guided**: one decision a screen, steps on top, the main action always in reach. New or rare users.
 - **Everything at once**: choices left, a summary that follows right; on a phone a bar with price and button. Booking, buying, quotes.
@@ -43,4 +43,4 @@ The three shown together use different themes, main colours of different familie
 
 ## Before the owner sees it
 
-Open every picture in `design/pictures/` and answer: Would a paying client accept this from an agency? Is anything cramped, cut off, empty or out of line? Is the main action the first thing seen? Does the computer version use its width? Fix, then draw again. Do this even when the tool finds nothing: it measures, it has no eyes.
+Open every picture in `design/pictures/` and answer: Would a paying client accept this from an agency? Is anything cramped, cut off, empty or out of line? Is the main action the first thing seen? Does the tablet look designed for a tablet, not a stretched phone? Does the computer version use its width? Fix, then draw again. Do this even when the tool finds nothing: it measures, it has no eyes.

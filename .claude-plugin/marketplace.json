@@ -10,7 +10,7 @@
       "name": "build-a-product",
       "source": "./",
       "strict": false,
-      "description": "From one sentence to tested code, run by Arc Pilot, and a look back afterwards.",
+      "description": "Client projects and new ideas, from the first sentence to live, run by Arc Pilot, and a look back afterwards.",
       "skills": [
         "./skills/arcvance",
         "./skills/retro"
@@ -33,9 +33,11 @@
       "name": "everyday-tools",
       "source": "./",
       "strict": false,
-      "description": "Fix a bug, test a plan, explain simply, ask somebody else, write a quotation.",
+      "description": "Fix a bug, design a system, get engineering advice, test a plan, explain simply, ask somebody else, write a quotation.",
       "skills": [
         "./skills/arcvance-fix",
+        "./skills/arcvance-engineer",
+        "./skills/arcvance-system-design",
         "./skills/grill",
         "./skills/explain",
         "./skills/questionnaire",

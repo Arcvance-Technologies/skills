@@ -22,12 +22,13 @@ When `ARC new` prints `REUSED SETUP`, these two were answered for an earlier ide
 
 ## The idea (once per idea)
 
-**S3. Is this a new product, a project for a client or team, or a feature in this codebase?**
+**S3. Is this a new product, a client project, a project for our own team, or a feature in this codebase?**
 - A new product (Recommended when the folder has no code): checks the market and invents what nobody offers
-- A project for a client or our own team: no market to size, a short ideas phase
+- A client project: the client approves each stage, no market research. Then follow `arc-deliver/SKILL.md` instead
+- A project for our own team: no market to size, a short ideas phase (`--track client`)
 - A feature in this codebase (Recommended when the folder has code): skips market and ideas
 
-`--track product`, `client` or `feature`. Recommend what `ARC doctor` suggests.
+`--track product`, `client` or `feature`; a client project has no track. Recommend what `ARC doctor` suggests.
 
 ## Size of version one (once per idea, tracks product and client)
 

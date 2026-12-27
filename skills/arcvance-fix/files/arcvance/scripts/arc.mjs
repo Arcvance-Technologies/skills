@@ -86,7 +86,7 @@ export const TRACKS = {
 export const PHASE_WORDS = {
   discover: 'checking whether it already exists', reverse: 'taking apart the top-rated product', market: 'sizing the market',
   ideas: 'new ideas and the verdict', brd: 'the requirements interview', stack: 'the expected usage and the tech stack',
-  system: 'the system design', design: 'the screens: three themes to pick from, then one screen at a time', tickets: 'writing the tickets', implement: 'building the tickets',
+  system: 'the system design', design: 'the screens: five themes to pick from, then one screen at a time', tickets: 'writing the tickets', implement: 'building the tickets',
 };
 const VERDICT_WORDS = { 'build it': 'to build it as planned', 'change it': 'to change it first', "don't build it": 'not to build it', 'not proven': 'that it is not proven yet' };
 export function verdictOf(text) {
@@ -1714,6 +1714,7 @@ function run(argv) {
     if (s.open.length) throw new Error(`a question is already open: ${s.open[0].text}`);
     cards.forEach((c, i) => {
       const n = readCard(c).options.length;
+      if (n === PER_CALL + 1 && /^id:\s*Q-design-look\b/m.test(c)) return; // five looks: the fifth is typed, see below
       if (n > PER_CALL) throw new Error(`question ${i + 1} has ${n} options; the question tool shows at most ${PER_CALL}. Keep 2 or 3 real options and Not sure, or split a long pick-list into two cards`);
     });
     const inRound = new Map();
@@ -1729,6 +1730,8 @@ function run(argv) {
     }
     s.open = cards.map((text) => ({ phase, text, at: now() }));
     if (file) { fs.unlinkSync(file); console.log(cards.map((c, i) => `CARD ${i + 1}\n${c}`).join('\n\n')); }
+    const fifth = cards.map((c) => readCard(c).options).find((o) => o.length > PER_CALL);
+    if (fifth) console.log(`FIVE LOOKS, FOUR BUTTONS: give the first four as options, and end the question itself with: "Or choose Other and type ${fifth[4].split(':')[0].trim()} for the fifth: ${fifth[4].split(':').slice(1).join(':').trim()}". Never leave the fifth out. No "Not sure" button here: they can type it.`);
     const calls = callPlan(sinceReview(s), cards.length);
     out = calls.length === 1 ? `; ask ${callWords(calls[0])} in one AskUserQuestion call${calls[0].review ? ', then the 15-answer review' : ''}`
       : `; ask them in ${calls.length} AskUserQuestion calls, answering after each: ${calls.map((c, i) => `call ${i + 1} = ${callWords(c)}${c.review ? ' (then the 15-answer review)' : ''}`).join(', ')}`;

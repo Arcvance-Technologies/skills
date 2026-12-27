@@ -6,6 +6,7 @@ import { find, parse, squash, textOf } from '../visibility/html.mjs';
 import { THEMES, toLch } from './themes.mjs';
 
 export const DEVICES = { phone: { width: 390, height: 844, name: 'Phone', parts: 3 }, tablet: { width: 820, height: 1100, name: 'Tablet', parts: 2 }, desktop: { width: 1280, height: 860, name: 'Computer', parts: 2 } };
+export const LOOKS = 'ABCDE';
 export const designDir = (idea) => path.join(idea, 'design');
 export const fileOf = (dir, id, state) => path.join(dir, 'screens', `${id}${state ? `.${state}` : ''}.html`);
 const say = (x, min = 3) => typeof x === 'string' && x.trim().length >= min;
@@ -23,6 +24,7 @@ export function checkPlan(d, musts = []) {
   const bad = []; const ids = list(d.screens).map((s) => s.id);
   if (!say(d.product, 2)) bad.push('"product" is missing');
   if (!list(d.devices).length || d.devices.some((x) => !DEVICES[x])) bad.push('"devices" must list phone, tablet or desktop, the main one first');
+  else if (Object.keys(DEVICES).some((x) => !d.devices.includes(x)) && !say(d.onlyDevices, 15)) bad.push('"devices" needs phone, tablet and desktop: every screen is shown on all three. Only when the product cannot run on one of them (a store app for phones only), say why in "onlyDevices"');
   if (!ids.length) bad.push('"screens" is empty. A product without any screen says why in "noScreens"');
   if (new Set(ids).size !== ids.length) bad.push('two screens share an id');
   for (const s of list(d.screens)) {
@@ -43,7 +45,7 @@ export function checkPlan(d, musts = []) {
 export function checkDirections(d) {
   if (say(d.look, 10)) return []; // the look is settled: an existing product, in its own words
   const bad = []; const all = list(d.directions); const ids = all.map((x) => x.id);
-  if (ids.join('') !== 'ABC') bad.push('"directions" needs three, with the ids A, B and C. An existing product that keeps its look says so in "look"');
+  if (ids.join('') !== LOOKS) bad.push('"directions" needs five, with the ids A, B, C, D and E. An existing product that keeps its look says so in "look"');
   for (const x of all) for (const k of ['name', 'style', 'feel', 'good', 'less']) if (!say(x[k])) bad.push(`direction ${x.id}: "${k}" is missing`);
   for (const x of all) if (!THEMES[x.theme]) bad.push(`direction ${x.id}: "theme" must be one of ${Object.keys(THEMES).join(', ')}`);
   if (new Set(all.map((x) => x.theme)).size !== all.length) bad.push('directions use the same "theme"');
@@ -81,13 +83,13 @@ export function checkPage(file, { links = [], kit = false } = {}) {
 const shape = (file) => { const out = []; const walk = (n) => { for (const k of n.kids ?? []) if (k.tag) { out.push(k.tag); walk(k); } }; walk(find(parse(fs.readFileSync(file, 'utf8')), 'body')[0] ?? {}); return out.join(' '); };
 // Two main colours are alike when the eye sees one family: near each other, or both a colour of nearly the same hue.
 const apart = (a, b) => { const [p, q] = [a, b].map((x) => { const [L, c, h] = toLch(x); return [L, c * Math.cos((h * Math.PI) / 180), c * Math.sin((h * Math.PI) / 180)]; }); return Math.hypot(...p.map((v, i) => v - q[i])); };
-const alike = (a, b) => { const [p, q] = [a, b].map(toLch); const turn = Math.abs(p[2] - q[2]); return apart(a, b) < 0.1 || (p[1] > 0.04 && q[1] > 0.04 && Math.min(turn, 360 - turn) < 40); };
+const alike = (a, b) => { const [p, q] = [a, b].map(toLch); const turn = Math.abs(p[2] - q[2]); return apart(a, b) < 0.1 || (p[1] > 0.04 && q[1] > 0.04 && Math.min(turn, 360 - turn) < 28); };
 const mainColour = (dir, x) => { const f = path.join(dir, 'options', x.id, 'tokens.css'); return fs.existsSync(f) ? fs.readFileSync(f, 'utf8').match(/--primary:\s*(#[0-9a-f]{6})\b/i)?.[1] : null; };
 export function checkOptions(dir, d) {
   const bad = [...checkPlan({ ...d, screens: list(d.screens).map((s) => ({ opens: 'draft', ...s })) }), ...checkDirections(d)]; if (bad.length) return bad;
   for (const x of list(d.directions)) for (const id of d.samples) { const f = path.join(dir, 'options', x.id, `${id}.html`); for (const b of checkPage(f, { kit: true })) bad.push(`options/${x.id}/${id}.html ${b}`); }
   if (!bad.length) for (const id of d.samples) { const seen = new Map(); for (const x of d.directions) { const k = shape(path.join(dir, 'options', x.id, `${id}.html`)); if (seen.has(k)) bad.push(`${seen.get(k)} and ${x.id} have the same structure on ${id} and differ only in colour or type: change what comes first and how it is arranged`); seen.set(k, x.id); } }
-  if (!say(d.brand, 10)) for (const [i, x] of d.directions.entries()) for (const y of d.directions.slice(i + 1)) { const [a, b] = [mainColour(dir, x), mainColour(dir, y)]; if (a && b && alike(a, b)) bad.push(`${x.id} (${a}) and ${y.id} (${b}) have almost the same main colour, and the owner picks a colour too: give one another theme or --primary, such as a green, a blue and a warm one. Only when the client's rules allow no other colour, say so in "brand"`); }
+  if (!say(d.brand, 10)) for (const [i, x] of d.directions.entries()) for (const y of d.directions.slice(i + 1)) { const [a, b] = [mainColour(dir, x), mainColour(dir, y)]; if (a && b && alike(a, b)) bad.push(`${x.id} (${a}) and ${y.id} (${b}) have almost the same main colour, and the owner picks a colour too: give one another theme or --primary, such as a green, a blue, a red, a violet and a near black. Only when the client's rules allow no other colour, say so in "brand"`); }
   return bad;
 }
 export function checkScreens(dir, d, musts = []) {
@@ -108,7 +110,7 @@ const YES = /^\W*(?:assumed:\s*)?(yes|ok|okay|approved?|all good|good|perfect|fi
 const last = (answers, id) => answers.findLast((a) => a.id === id || a.id.startsWith(`${id}-`));
 function lookProblems(d, answers, x) {
   if (say(d.look, 10)) return [];
-  const bad = []; const a = last(answers, 'Q-design-look'); const letter = a?.answer.match(/^\W*(?:assumed:\s*)?([ABC])\b(?!\s+(?:with|but|and)\b)/)?.[1];
+  const bad = []; const a = last(answers, 'Q-design-look'); const letter = a?.answer.match(/^\W*(?:assumed:\s*)?([A-E])\b(?!\s+(?:with|but|and)\b)/)?.[1];
   if (!x.options.length) bad.push('the owner has not seen the looks: make design-options.pdf with "design.mjs options"');
   if (!a) bad.push('the owner has not picked a look: ask the card Q-design-look');
   else if (letter && letter !== d.chosen) bad.push(`the owner picked ${letter}, but design.json says ${d.chosen}`);

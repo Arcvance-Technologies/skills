@@ -2,22 +2,18 @@
 
 All notable changes to Arcvance Skills are listed here. The project follows [Semantic Versioning](https://semver.org).
 
-## [Unreleased]
-
-## [1.1.0] - 2026-12-26
-
-### Added
-- **`deep` for SEO, AEO and GEO.** `/arcvance-seo https://example.com deep` lets Opus judge the content instead of Sonnet, for client reports and important pages. The fixed tests, 70% of the rating, do not change.
-
-### Fixed
-- SEO, AEO and GEO reports could say that an example or a source was missing when it was on the page: the agent did not get the text under pictures, picture descriptions or links. Now it does.
-
-## [1.0.0] - 2026-12-26
+## [1.0.0] - 2026-12-27
 
 The first stable release, with a shorter way to install.
 
 ### Added
-- **`npx skills@latest add arcvance/skills`.** Shows all 16 skills in four groups: Build A Product, Check And Launch, Everyday Tools and Get Found. Pick only SEO, AEO and GEO, or everything. Each skill now brings its own scripts, guides and agents, so it works alone; `arcvance` holds all its phases.
+- **`/arcvance` now runs client projects too**, from the first message to accepted and live, without market research: 30 steps in order, three client approvals, frozen records, every requirement traced to quality testing, changes sized before they are promised, and a security review no release can skip. A small job takes 21 steps. Code changed after the security review stops the launch, and a feature added later goes back to the client. A guard refuses edits of approved files and asks before a push or deploy. Also incident response, progress reports, change requests, project takeover and more, in 40 guides.
+- **`/arcvance-engineer`** gives senior engineering advice from 192 practices in 17 groups, system design, API design, performance, security and frontend included, and uses only the few that fit your case. Each practice has its own security line.
+- **`/arcvance-system-design`** designs a system from load to launch, checks whether an existing one will scale, or practises a design interview with you.
+- **Five looks instead of three, and every screen on phone, tablet and computer.** The first screen comes in five themes to pick from. Every screen, its empty and error cases included, is drawn and checked on all three devices, and the built one is compared on all three. The components have a real tablet layout, and nothing to tap is under 44 pixels on phone or tablet. Client projects use the same design tool.
+- **10 stack guides**: TypeScript and Node.js, React and Next.js, React Native and Expo, Python, Go, Rust, Laravel, PostgreSQL, Docker and Playwright. Arc Pilot's developer and reviewer use them too.
+- **`deep` for SEO, AEO and GEO.** `/arcvance-seo https://example.com deep` lets Opus judge the content instead of Sonnet, for client reports and important pages. The fixed tests, 70% of the rating, do not change.
+- **`npx skills@latest add arcvance/skills`.** Shows all 18 skills in four groups: Build A Product, Check And Launch, Everyday Tools and Get Found. Pick only SEO, AEO and GEO, or everything. Each skill now brings its own scripts, guides and agents, so it works alone; `arcvance` holds all its phases.
 
 ### Changed
 - The source is in `src/`; `skills/` is made from it with `npm run build`.
@@ -26,6 +22,7 @@ The first stable release, with a shorter way to install.
 - The npm package `@arcvance-technologies/skills` and its installer. The README says how to change over; your `.arcvance` folder stays.
 
 ### Fixed
+- SEO, AEO and GEO reports could say that an example or a source was missing when it was on the page: the agent did not get the text under pictures, picture descriptions or links. Now it does.
 - `npx skills add` left out `/arcvance` and `/arcvance-aeo`, because their descriptions were not valid YAML.
 - In a project opened through a linked folder, an unanswered question was not noticed, so a decision could be saved without you.
 

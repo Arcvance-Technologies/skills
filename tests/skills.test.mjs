@@ -59,6 +59,7 @@ test('Arc Pilot brings its phases, their agents and the hooks', () => {
   for (const e of ['PostToolUse', 'Stop', 'SubagentStop']) assert.match(head, new RegExp(`^  ${e}:$`, 'm'));
   const project = path.resolve(dir, '../../..');
   for (const [, command] of head.matchAll(/command: (".*")$/gm)) {
+    if (command.includes('deliver.mjs')) continue; // tested in deliver.test.mjs
     const script = JSON.parse(command).match(/^node "(.*)" hook$/)[1].replace('${CLAUDE_PROJECT_DIR}', project);
     const r = spawnSync(process.execPath, [script, 'hook'], { cwd: project, input: '{"hook_event_name":"Stop"}', encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); assert.equal(r.stdout, '');
   }

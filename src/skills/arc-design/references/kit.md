@@ -10,6 +10,7 @@
 **Website**: `<header class="site-header"><div class="container"><a class="brand" href="S1.html"><i data-icon="paw-print"></i>Name</a><nav class="site-nav end">…</nav><a class="btn sm">…</a></div></header>` · `<main class="container section">` (`narrow` for a form) · `.hero` (words, then one `.media`) · `.section-title` `.lead` · `.site-footer`
 **App**: `<div class="shell"><aside class="sidebar"><a class="brand">…</a><a aria-current="page"><i data-icon="calendar"></i>Today</a><span class="group">…</span><div class="foot">…</div></aside><div class="main"><div class="topbar"><h1 class="h2">Today</h1>…</div><div class="content">…</div></div></div>` and for the phone `<nav class="tabbar">` with three to five links (icon, word).
 **Arrange**: `.split` (main part, then a `.sticky` summary; `--side` its width) · `.grid` (`--min` the narrowest column) · `.stack` · `.row` `.between` `.end` `.grow` `.nowrap` (`--gap`) · `.only-phone` `.only-wide`
+**Widths**: below 704 px one column (phone); from 704 two columns and the side bar as a rail of icons (tablet: keep its words to one short word, `.only-wide` shows, `.only-phone` hides); from 960 everything (computer). Check `.table-wrap` and `.board` on the tablet: fewer columns before smaller text.
 
 | Part | Write |
 |---|---|

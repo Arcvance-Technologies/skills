@@ -33,12 +33,13 @@ Run it in your project folder. It shows every skill in four groups; mark the one
 ```
 Select skills to install
   Build A Product
-    [ ] arcvance            Arc Pilot: from an idea to tested code
+    [ ] arcvance            Arc Pilot: client projects and new ideas
     [ ] retro
   Check And Launch
     [ ] arcvance-access  [ ] arcvance-audit  [ ] arcvance-care  [ ] arcvance-launch  [ ] arcvance-secure
   Everyday Tools
-    [ ] arcvance-fix  [ ] arcvance-quote  [ ] explain  [ ] grill  [ ] questionnaire
+    [ ] arcvance-engineer  [ ] arcvance-fix  [ ] arcvance-quote  [ ] arcvance-system-design
+    [ ] explain  [ ] grill  [ ] questionnaire
   Get Found
     [ ] arcvance-content
     [x] arcvance-seo        Be found in Google and Bing
@@ -58,7 +59,9 @@ Each skill brings everything it needs, so any of them works alone. `arcvance` ho
 
 | Skill | What it is for |
 |---|---|
-| `arcvance` | Build a product from an idea, start to finish: Arc Pilot, with its 14 steps |
+| `arcvance` | Arc Pilot, the one command to build with: a client project with approvals, or a product from an idea |
+| `arcvance-engineer` | Senior software engineering advice: 192 practices and 10 stack guides, only the few that fit |
+| `arcvance-system-design` | Design a system from load to launch, check whether one will scale, or practise a design interview |
 | `arcvance-seo` `arcvance-aeo` `arcvance-geo` | Be found in search, be the direct answer, be named by AI assistants |
 | `arcvance-secure` `arcvance-audit` `arcvance-launch` `arcvance-care` `arcvance-access` | Check a project, put it online, look after it |
 | `arcvance-content` `arcvance-quote` | Write website pages, write a quotation |
@@ -126,9 +129,27 @@ Discover, reverse and market don't depend on each other, so they can run in any 
 | 5 | **BRD** | Interviews you first, in rounds, with questions chosen for your kind of product and a recommended answer for each. Then writes the requirements, business rules, scope, risks, plan and a glossary | Yes | `brd` |
 | 6 | **Stack** | First shows the expected usage: users at launch, after a year and at peak, load, data and the monthly cost. Then researches each layer on official pages and asks you to choose it, one question each: hosting, database, backend, frontend, sign-in, files and the rest the product needs, each with a recommended option, its version, cost and licence. Writes the result with a verification table of versions, licences and prices | Yes | `stack` |
 | 7 | **System** | Fixes the data and API contract in one place (every table and field, every API operation, and every role against every action), then designs failures and security to last for years, with the monthly cost at launch, 10× and 100× | Yes | `system` |
-| 8 | **Design** | Three themes with different colours, on your own first screen, to pick one. Then one screen at a time, on phone and computer, with the empty and error cases: you like it, the next one is drawn. The build is compared with exactly those | Yes | `design` |
+| 8 | **Design** | Five themes with different colours, on your own first screen, to pick one or mix. Then one screen at a time, on phone, tablet and computer, with the empty and error cases: you like it, the next one is drawn. The build is compared with exactly those | Yes | `design` |
 | 9 | **Tickets** | Creates all tickets at once, with QA cases and connected areas | | `tickets` |
 | 10 | **Implement** | Builds, reviews and tests every ticket, one after another, without asking between them | Once, where the code goes | `implement` and `review` |
+
+### A project for a client
+
+The same command, `/arcvance`, also runs client projects. Say it is for a client, for example `/arcvance new project for Asha Tutors, here is their brief`. The client has already decided, so there is no market research. It finds the next step and runs it:
+
+client brief → business goals → user journeys → product structure → technology choice → feature requirements → feasibility check → effort planning → requirements document **(client approves)** → delivery roadmap → app setup → UI/UX design → UI/UX review → client UI approval **(client approves)** → system architecture → architecture review → feature specification → task breakdown → development → code review → test cases → quality testing → data privacy → **security review** → user guide → client acceptance **(client accepts)** → production launch **(you say yes)** → post-launch support → lessons learned
+
+- **An approval belongs to one exact text.** Each record is frozen; if one is edited by hand, the run stops.
+- **Every requirement is followed** through spec, tickets, test plan and QA (`trace`). A step that forgets one is refused.
+- **A change after approval is sized**: a patch, or a full change that shows which records it makes outdated.
+- **Security at every step.** Each guide has a Safe line, and no release passes without a security review: keys, packages, access tried with each role, input, live settings. A guard refuses edits of approved files, stops keys from being saved, and asks before a push, merge or deploy.
+- **At any time**: incident response, a progress report, change requests, client questions, effort planning, fact finding, a proof of concept, account setup, project takeover, a delivery review.
+- **What was reviewed is what ships.** Code changed after the security review stops the launch, and a feature added later goes back to the client for approval.
+- **Small jobs take a shorter way**: 21 steps instead of 30, with every approval, test and security review kept. You can leave out other steps too. Nothing is sent, merged or deployed without your yes.
+
+`/arcvance-engineer` answers "how should I structure this?" or "is this design sound?" from 192 practices in 17 groups: problem solving, clean code, module design, object design, patterns, architecture, data systems, reliability, refactoring, testing, delivery process, leadership, system design, API design, performance, security engineering and frontend engineering. The 10 stack guides (TypeScript, React and Next.js, React Native, Python, Go, Rust, Laravel, PostgreSQL, Docker, Playwright) are also used when Arc Pilot builds and reviews.
+
+`/arcvance-system-design a booking system for 200 salons` works out the load, data, API, diagrams, hard parts, failures, security, monthly cost and what breaks first as it grows, in at most four pages. It also checks an existing design, or asks you the questions of a design interview.
 
 ### Extra skills you can call on their own
 
@@ -180,7 +201,7 @@ Most rework starts with a gap caught too late. Five guards catch it early:
 - **A conflict is caught when it happens.** Every answer is checked against every earlier answer, in every phase. If answer 15 undoes answer 1, the questions stop, both are quoted back word for word, and you choose: keep the earlier one, switch to the new one, or change both. The record keeps both wordings and what you chose, and anything already written from the old answer is rechecked.
 - **Spec check** (after the requirements): an independent agent reads every requirement back as a "a user can..." story with a pass rule, and flags anything vague, missing or contradictory. The requirements are not finished until it is clear.
 - **Data and API contract** (in the system design): every table and field, every API operation, and every role against every action, written once before the tickets. Tickets build against it; a change to it reopens the system design instead of drifting halfway.
-- **You see it before it is built**: you pick one of three themes, then see one screen at a time; the next is drawn only after your yes. Each ticket names its screens, and it can't close until the running screen was put beside the approved one: words, colours, type and the main button by the tool, order and spacing by the reviewer. If a drawing changes after your yes, you are asked again.
+- **You see it before it is built**: you pick one of five themes, then see one screen at a time, on phone, tablet and computer; the next is drawn only after your yes. Each ticket names its screens, and it can't close until the running screen was put beside the approved one: words, colours, type and the main button by the tool, order and spacing by the reviewer. If a drawing changes after your yes, you are asked again.
 - **Themes ready for production**: ten finished themes, each for a kind of product, with light and dark, one set of components and icons, and your brand colour put in without losing readability. The theme you approve is the file the product uses: `design/theme/globals.css` for Tailwind CSS 4 and shadcn/ui, and `tokens.json` for other apps.
 - **Acceptance review and security check** (after each milestone and before the build is finished): one agent tries every story in the running product and lists exactly what is missing; another tries every role against every action and the basics (sign-in, secrets, input). The build is not finished while any result is not a clear pass, a must requirement has no result, or a must ticket is not built. Should and could tickets can be left for later only when you say so. A check that fails after its ticket was closed opens the ticket again.
 - **Lessons learned**: `/retro` saves what went wrong to `.arcvance/lessons.md`, and every later interview in the project reads it, so the next one asks the right question early.

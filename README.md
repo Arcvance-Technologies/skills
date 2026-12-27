@@ -4,7 +4,9 @@
 
 A set of Claude Code skills that takes a product idea from one sentence to working, tested code.
 
-Say what you want to build, in plain English. Arcvance checks whether it already exists anywhere in the world, takes apart the top-rated product, sizes the market, invents what nobody offers yet, tells you honestly whether it is worth doing, interviews you until the product is clear, then the tech stack, then the design, creates the tickets and builds them one by one.
+Say what you want to build, in plain English. Arcvance starts at once, with no setup questions: it drafts the brief from your words, adds what such a product always needs, and asks about your product until it is clear. Then come the requirements, five looks to pick from, every screen on phone, tablet and computer, the architecture, the code, the tests, a security review and the launch.
+
+Not sure whether it is worth building? Say "check the market first": then it searches the world for it, takes apart the top-rated product, sizes the market and gives an honest verdict before anything is designed.
 
 You need only one command:
 
@@ -80,10 +82,9 @@ Commit the installed files, and everyone who opens the project gets the same ski
 ## Quick start
 
 1. Open Claude Code in your project folder. An empty folder is fine.
-2. Run `/arcvance` with your idea, for example `/arcvance movie reservation`.
-3. Answer the short setup: where tickets go and how to explain things. It checks Node.js and your git identity first (`doctor`).
-   Then say whether it is a new product, a project for a client or your own team, or a feature in this codebase.
-4. It runs every step by itself. Answer its multiple-choice questions (choose Other to type your own, or Not sure to ask your client later). Every 15 answers it shows what you chose or typed and asks you to confirm before the next questions. Otherwise it never asks "shall I go on?": it moves straight to the next phase and the next ticket.
+2. Run `/arcvance` with what you want to build, for example `/arcvance movie reservation`. Longer is better: who uses it, what they do, what you want to see.
+3. Read what it understood, then answer questions about **your product**. There are none about setup: tickets are files in the project and words are simple, until you say otherwise.
+4. It runs every step by itself. Answer its multiple-choice questions (choose Other to type your own, or Not sure to ask your client later). It never asks "shall I go on?": it moves straight to the next phase and the next ticket.
 5. Say **stop** whenever you like, or ask for a change to anything it made. `/arcvance` carries on from where it stopped.
 6. Repeat until the code is built. Run `/arcvance` any time to continue.
 
@@ -95,9 +96,11 @@ Already have a website? `/arcvance-seo`, `/arcvance-aeo` and `/arcvance-geo` che
 
 ## The flow
 
+The usual way is [from the brief to live](#from-the-brief-to-live). The chart shows the other one, with a **market check first**, which runs only when you ask for it.
+
 ```mermaid
 flowchart TD
-  A["You: /arcvance your idea"] --> S["Setup, once per project"]
+  A["You: /arcvance check the market for your idea"] --> S["Setup, once per project"]
   S --> D["1. Discover: does it exist anywhere? top-rated product"]
   D --> R["2. Reverse: take apart the top-rated product (skipped if none)"]
   R --> M["3. Market: countries and revenue"]
@@ -119,9 +122,11 @@ Discover, reverse and market don't depend on each other, so they can run in any 
 
 ## Step by step
 
+With a market check first. Without one, see [from the brief to live](#from-the-brief-to-live).
+
 | # | Phase | What happens | Asks you questions | Agent |
 |---|---|---|---|---|
-| 0 | **Setup** | Checks your machine, then saves where tickets go and how to explain things | Yes | `setup` |
+| 0 | **Setup** | Checks your machine, then saves the defaults: tickets as files, simple words | | `setup` |
 | 1 | **Discover** | Searches the world for the idea, in several languages and app stores: exists, partly, or not found. Names the top-rated product, then compares 5 to 8: journeys, rules, prices, complaints, gaps | | `discover` |
 | 2 | **Reverse** | Takes apart the top-rated product (or a target you name) to learn how it really works, with evidence. Skipped automatically when nothing like it exists | | `reverse` |
 | 3 | **Market** | Users, revenue, growth, leaders, payment habits and laws by country, and what is left per sale | | `market` |
@@ -133,11 +138,11 @@ Discover, reverse and market don't depend on each other, so they can run in any 
 | 9 | **Tickets** | Creates all tickets at once, with QA cases and connected areas | | `tickets` |
 | 10 | **Implement** | Builds, reviews and tests every ticket, one after another, without asking between them | Once, where the code goes | `implement` and `review` |
 
-### A project for a client
+### From the brief to live
 
-The same command, `/arcvance`, also runs client projects. Say it is for a client, for example `/arcvance new project for Asha Tutors, here is their brief`. The client has already decided, so there is no market research. It finds the next step and runs it:
+This is what `/arcvance` does unless you ask for a market check. It is for your own product, where you approve, or for a client's: `/arcvance new project for Asha Tutors, here is their brief`. It finds the next step and runs it:
 
-client brief → business goals → user journeys → product structure → technology choice → feature requirements → feasibility check → effort planning → requirements document **(client approves)** → delivery roadmap → app setup → UI/UX design → UI/UX review → client UI approval **(client approves)** → system architecture → architecture review → feature specification → task breakdown → development → code review → test cases → quality testing → data privacy → **security review** → user guide → client acceptance **(client accepts)** → production launch **(you say yes)** → post-launch support → lessons learned
+client brief → business goals → user journeys → product structure → technology choice → feature requirements → feasibility check → effort planning → requirements document **(client or you approve)** → delivery roadmap → app setup → UI/UX design → UI/UX review → client UI approval **(client or you approve)** → system architecture → architecture review → feature specification → task breakdown → development → code review → test cases → quality testing → data privacy → **security review** → user guide → client acceptance **(client or you accept)** → production launch **(you say yes)** → post-launch support → lessons learned
 
 - **An approval belongs to one exact text.** Each record is frozen; if one is edited by hand, the run stops.
 - **Every requirement is followed** through spec, tickets, test plan and QA (`trace`). A step that forgets one is refused.
@@ -426,7 +431,8 @@ Stop at any moment: close the window, or run out of time or tokens. Later, run `
 
 | Say | What happens |
 |---|---|
-| `/arcvance <idea>` | Starts a new idea |
+| `/arcvance <what you want>` | Starts building it: brief, then questions about the product |
+| `/arcvance check the market for <idea>` | First finds out whether it exists and is worth building |
 | `/arcvance` | Continues where you stopped |
 | `/arcvance what's next?` | Shows the status and the next step |
 | `/arcvance my client answered: 3: Parents, 5: yes` | Saves the client's replies and redoes only what they change |

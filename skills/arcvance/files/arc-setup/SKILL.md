@@ -10,20 +10,17 @@ Runs once per project, in under a minute. Arcvance talks and writes in English. 
 
 ## 1. Checks, in the setup agent
 
-Start the `arcvance-setup` agent with job `questions` and the full `ARC` command. It runs `ARC doctor` and the checks below, and returns what is missing and the question cards. Fix anything `MISSING` that blocks (Node.js, git identity) before asking anything.
+Start the `arcvance-setup` agent with job `questions` and the full `ARC` command. It runs `ARC doctor` and the checks below, and returns what is missing. Fix anything `MISSING` that blocks (Node.js, git identity) first.
 
-## 2. The questions, in one go
+## 2. No questions
 
-Ask S1 and S2 from `arcvance/references/standard-questions.md` in one AskUserQuestion call, word for word, with their options in that order. The tool's **Other** lets them type anything that does not fit.
-
-1. **Where should tickets go?** Files in this project (Recommended), Jira, GitHub Issues, Linear. "Other" covers GitLab, Trello, Azure DevOps, ClickUp and the rest.
-2. **How should I explain things?** Simple words (Recommended), or Technical detail.
+Take the defaults and go on: tickets as files in this project, simple words. Say it in one line, with "say so if you want Jira, GitHub or Linear, or technical detail". Their words, or an **Other** typed later, change either with `ARC config`. S1 and S2 in `arcvance/references/standard-questions.md` are asked only when they want to choose.
 
 The setup is per project folder, not per idea: a second idea in the same project reuses it (`ARC new` says `REUSED SETUP`), and a folder above the repository never counts.
 
 ## 3. Check the tracker
 
-For anything but local files, send the choice to the same agent with job `check tracker`:
+When they chose another tracker, send the choice to the same agent with job `check tracker`:
 
 - **GitHub / GitLab**: `gh auth status` or `glab auth status`, and which repository.
 - **Jira, Linear and others**: a connected tool found with ToolSearch. If there is none, tell them how to connect the vendor's official MCP server or CLI, from its current documentation. They sign in themselves; never take a token in chat.

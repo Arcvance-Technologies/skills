@@ -2,7 +2,7 @@
 
 These questions come up in every project. Ask them exactly as written here, with these options in this order, so two projects never word them differently and the record reads the same. The tool's **Other** is always there to type anything else. Only the questions of an interview (`grilling.md`) are written fresh for each project.
 
-## Setup (once per project)
+## Setup (only when they want to choose; otherwise the first option is taken)
 
 **S1. Where should tickets go?**
 - Files in this project (Recommended): nothing to connect, can be sent to a tracker later
@@ -22,13 +22,12 @@ When `ARC new` prints `REUSED SETUP`, these two were answered for an earlier ide
 
 ## The idea (once per idea)
 
-**S3. Is this a new product, a client project, a project for our own team, or a feature in this codebase?**
+**S3. Is this a new product, a project for our own team, or a feature in this codebase?** Ask only when their words and the folder leave it open.
 - A new product (Recommended when the folder has no code): checks the market and invents what nobody offers
-- A client project: the client approves each stage, no market research. Then follow `arc-deliver/SKILL.md` instead
 - A project for our own team: no market to size, a short ideas phase (`--track client`)
 - A feature in this codebase (Recommended when the folder has code): skips market and ideas
 
-`--track product`, `client` or `feature`; a client project has no track. Recommend what `ARC doctor` suggests.
+`--track product`, `client` or `feature`; without a market check, `arc-deliver/SKILL.md` instead. Recommend what `ARC doctor` suggests.
 
 ## Size of version one (once per idea, tracks product and client)
 

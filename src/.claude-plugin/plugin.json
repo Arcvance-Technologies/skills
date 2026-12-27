@@ -1,7 +1,7 @@
 {
   "name": "arcvance-skills",
   "version": "1.0.0",
-  "description": "Takes a product idea from one sentence to research, an honest verdict, BRD, system design, tickets and code. Led by Arc Pilot, with saved progress and measured tokens.",
+  "description": "Takes a product from one sentence to requirements, design, tested code and launch, with a market check when you ask for it. Led by Arc Pilot, with saved progress.",
   "author": {
     "name": "Arcvance Technologies",
     "email": "contact@arcvance.in",

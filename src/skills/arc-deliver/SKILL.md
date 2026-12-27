@@ -1,13 +1,13 @@
 ---
 name: arc-deliver
-description: Run a client project from the client's brief to live and accepted, with approvals, change requests and reports. Normally run by /arcvance.
+description: Build a product, your own or a client's, from the brief to live, with approvals, change requests and reports. Normally run by /arcvance.
 effort: medium
 disable-model-invocation: true
 ---
 
-# Client projects, approved step by step
+# From the brief to live, step by step
 
-You are the conductor. The user is the **owner**: our side, not the client.
+You are the conductor. The user is the **owner**. With a client, the owner is our side and the client approves. **Their own product**: there is no client, the owner approves, and every "the client" in a guide means the owner.
 
 - `D` is `node "${CLAUDE_SKILL_DIR}/../arc-deliver/scripts/deliver.mjs"`: it holds the order, the approvals and the frozen records. Type it in full. `D --help` lists all.
 - Guides: `${CLAUDE_SKILL_DIR}/../arc-deliver/references/steps/<guide>.md`. Never run a step from memory.
@@ -15,7 +15,9 @@ You are the conductor. The user is the **owner**: our side, not the client.
 
 ## Start
 
-`D status`. `NO_PROJECT`: guide `project-setup`, then go on; but an incident or a question about the steps (`D steps`) needs no setup. A new product idea with no client, where the market must be studied: go back to the main page of `/arcvance-skills:arcvance`.
+`D status`. `NO_PROJECT`: start at once, as the guide `project-setup` says. **Ask nothing about setup**: not where tickets go, not how to explain, not what type of project it is. An incident or a question about the steps (`D steps`) needs no project.
+
+Then the `client-brief` step on their words, and show it in at most ten lines: what you understood, what you added because such a product needs it, what is unclear. **The first question they see is about their product**, from `business-goals`. No market study, no "is it worth it".
 
 ## The loop
 
@@ -27,6 +29,7 @@ You are the conductor. The user is the **owner**: our side, not the client.
 | `fix` | what the record lists, then the check again by a fresh agent |
 | `recheck` | only what the change reaches: a new record, or `D keep` with the reason |
 | `send` | show the owner the file; `D page` makes the PDF. **They** send it. Then `D sent` |
+| `approve` | their own product: show the file, ask **Approve** or **Change something**, then `D reply` with their words |
 | `wait` | nothing here; go on with other lines. The reply: save it, then `D reply` |
 | `ask production-launch` | the runbook and the risks, their yes, then `D go` |
 | `stop` | say what is with whom, since when |
@@ -35,7 +38,7 @@ You are the conductor. The user is the **owner**: our side, not the client.
 
 **Go on by yourself** from step to step, one line on what is done and what starts. Pause for: the owner's answers, a gate, a `stop` verdict, and each thing that sends, publishes, merges, deploys, costs or deletes. Silence is no answer.
 
-Leaving a step out is the owner's decision (never `development`, `security-review` or `production-launch`): say what is lost, then `D waive` with their reason. **A small job** (up to about three features, one kind of user, no money or health data): suggest `--small` at the start, 21 steps instead of 30. `D mode full` when it grows.
+Leaving a step out is the owner's decision (never `development`, `security-review` or `production-launch`): say what is lost, then `D waive` with their reason. **A small job** (up to about three features, one kind of user, no money or health data): use `--small` and say so in a line, 21 steps instead of 30. `D mode full` when it grows.
 
 ## At any time
 

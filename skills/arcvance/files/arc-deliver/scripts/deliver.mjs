@@ -10,7 +10,8 @@ import { esc, pdf } from '../../arcvance/scripts/visibility/report.mjs';
 import { scanLine } from '../../arcvance/scripts/secure/secrets.mjs';
 
 const HELP = `deliver.mjs <command>
-  init "<project>" --client "<name>" [--adopt] [--small]   start; --adopt when code already exists
+  init "<project>" [--client "<name>"] [--adopt] [--small]   start; no client: the owner approves; --adopt when code already exists
+  client "<name>"                                there is a client after all
   mode small|full                                the short way for a small job, or every step
   status | next | steps | log                    where it stands; the next step; every step; what happened
   features <a> <b> ...                           the features the journeys gave (adds; never removes)
@@ -277,7 +278,9 @@ function hook() {
 }
 
 // ---------- commands ----------
+const forWhom = (s) => (s.client ? `for ${s.client}` : 'your own product, you approve');
 const LINE = {
+  approve: (x) => `approve ${x.step.id} ${x.scope}: show the owner ${x.note} and ask; then "reply ${x.step.id} ${x.scope} approved|changes \"<their words>\" --by <who>"`,
   run: (x) => `run ${x.step.id} ${x.scope}: guide ${x.step.guide}`,
   recheck: (x) => `recheck ${x.step.id} ${x.scope}: ${x.note}; write a new record, or "keep" it with a reason`,
   fix: (x) => `fix ${x.step.id} ${x.scope}: ${x.note}`,
@@ -293,7 +296,7 @@ function sayNext(s) {
     if (next) return console.log(`NEXT start ${next.id}: releases --start ${next.id}`);
     return console.log('NEXT finished: every release is done');
   }
-  for (const [i, x] of [...work, ...list.filter((y) => y.kind === 'client')].entries()) console.log(`${i || !work.length ? 'ALSO' : 'NEXT'} ${LINE[x.kind](x)}`);
+  for (const [i, x] of [...work, ...list.filter((y) => y.kind === 'client')].entries()) console.log(`${i || !work.length ? 'ALSO' : 'NEXT'} ${LINE[x.kind === 'send' && !s.client ? 'approve' : x.kind](x)}`);
   if (!work.length) console.log('NEXT stop: only the client can move this on. Say what is with them and since when.');
 }
 
@@ -305,12 +308,12 @@ function main(argv) {
   if (cmd === 'init') {
     const client = opt('client'); const adopted = Boolean(opt('adopt')); const small = Boolean(opt('small')); const name = words(argv[0]);
     if (home()) die('this project is already started; use status');
-    if (!name || typeof client !== 'string') die('usage: init "<project>" --client "<name>" [--adopt] [--small]');
+    if (!name || (client !== undefined && typeof client !== 'string')) die('usage: init "<project>" [--client "<name>"] [--adopt] [--small]');
     const by = me(); fs.mkdirSync(path.join(process.cwd(), BASE, 'sources'), { recursive: true });
     // The client's own files stay out of git until the owner decides otherwise.
     fs.writeFileSync(path.join(process.cwd(), BASE, '.gitignore'), 'sources/\n.lock/\n*.tmp\n');
-    const s = { version: 1, name, client, adopted, small, created: now(), features: [], releases: [], current: null, records: {}, go: {}, changes: [], log: [{ at: now(), by, did: 'init' }] };
-    save(process.cwd(), s); console.log(`${name} for ${client}: saved in ${BASE}`); return sayNext(s);
+    const s = { version: 1, name, client: client ?? null, adopted, small, created: now(), features: [], releases: [], current: null, records: {}, go: {}, changes: [], log: [{ at: now(), by, did: 'init' }] };
+    save(process.cwd(), s); console.log(`${name}, ${forWhom(s)}: saved in ${BASE}`); return sayNext(s);
   }
   if (cmd === 'totals') { const r = addUp(JSON.parse(fs.readFileSync(argv[0] ?? die('usage: totals <file.json>'), 'utf8')).items); return console.log(`people: ${r.hours.join(' to ')} hours\nagents: ${r.tokens.join(' to ')} million tokens\ncalendar: ${r.days.join(' to ')} working days\nlongest chain: ${r.path.join(' > ')}`); }
   if (cmd === 'page') {
@@ -338,7 +341,7 @@ function main(argv) {
   if (cmd === 'log') { for (const e of s.log.slice(-30)) console.log(`${e.at.slice(0, 16)} ${e.by}: ${e.did}${e.k ? ` ${e.k}` : ''}${e.why ? ` (${e.why})` : ''}`); return; }
   if (cmd === 'check') { const bad = tampered(root, s); if (bad.length) die(`${bad.join('\n')}\nRestore it from git, or "reopen" the step and record a new file.`); const l = leaks(root); if (l.length) die(`a password or key lies in the records. Change it where it was made, then take it out:\n${l.join('\n')}`); return console.log(`${Object.values(s.records).filter((r) => r.hash).length} records, all as they were frozen`); }
   if (cmd === 'status') {
-    console.log(`${s.name} for ${s.client}${s.adopted ? ' (adopted)' : ''}${s.small ? ' (small: the short way)' : ''}\nrelease: ${s.current ?? 'not planned yet'}${s.releases.length ? ` of ${s.releases.map((r) => `${r.id} [${r.features.join(', ')}]${r.live ? ' live' : ''}`).join('; ')}` : ''}`);
+    console.log(`${s.name}, ${forWhom(s)}${s.adopted ? ' (adopted)' : ''}${s.small ? ' (small: the short way)' : ''}\nrelease: ${s.current ?? 'not planned yet'}${s.releases.length ? ` of ${s.releases.map((r) => `${r.id} [${r.features.join(', ')}]${r.live ? ' live' : ''}`).join('; ')}` : ''}`);
     for (const { step, scope } of plan(s)) { const r = s.records[key(step.id, scope)]; if (r) console.log(`${settled(r, step) ? '✓' : '·'} ${step.id} ${scope}: ${r.status}${r.gate ? `, ${r.gate}` : ''}${r.why ? ` (${r.why})` : ''}`); }
     for (const t of tampered(root, s)) console.log(`WARNING ${t}`);
     const open = s.changes.filter((c) => c.status === 'open'); if (open.length) console.log(`changes open: ${open.map((c) => `${c.id} ${c.size}: ${c.request}`).join('; ')}`);
@@ -360,7 +363,9 @@ function main(argv) {
     return console.log(`from ${e[0]?.at.slice(0, 10) ?? '-'} to ${e.at(-1)?.at.slice(0, 10) ?? '-'}\nrecords ${n('record')}, refused ${n('refused')}, sent back ${n('sent-back')}, reopened ${n('reopen')}, waived ${n('waive')}\nclient: approved ${n('approved')}, asked for changes ${n('changes')}; waits: ${waits.join(', ') || 'none finished'}\nchanges: ${s.changes.filter((c) => c.size === 'patch').length} patches, ${s.changes.filter((c) => c.size === 'full').length} full\nleft out: ${e.filter((x) => x.did === 'waive').map((x) => `${x.k} (${x.why})`).join('; ') || 'nothing'}`);
   }
 
-  if (cmd === 'mode') {
+  if (cmd === 'client') {
+    if (!words(argv[0])) die('usage: client "<name>"'); s.client = words(argv[0]); log('client', { why: s.client });
+  } else if (cmd === 'mode') {
     if (!['small', 'full'].includes(argv[0])) die('usage: mode small|full'); s.small = argv[0] === 'small'; log('mode', { why: argv[0] });
   } else if (cmd === 'features') {
     if (!argv.length) return console.log(s.features.join('\n') || 'none yet');
@@ -428,6 +433,7 @@ function main(argv) {
   } else if (cmd === 'reply') {
     const by = opt('by'); const { k, rec, step, scope } = target(); const what = argv[2]; const said = words(argv[3]);
     if (!['approved', 'changes'].includes(what) || !said || typeof by !== 'string') die('usage: reply <step> <scope> approved|changes "<their words>" --by "<who said it>"');
+    if (!s.client && rec?.status === 'done' && rec.gate === 'ready') { rec.gate = 'waiting'; rec.sent = now(); } // no client: the owner has it in front of them
     if (rec?.gate !== 'waiting') die(`${k} is not with the client`); if (hash(path.join(root, rec.file)) !== rec.hash) die(`${rec.file} is not the text that was sent`);
     rec.replied = now(); rec.reply = { by, said }; log(what, { k, why: `${by}: ${said}` });
     if (what === 'approved') rec.gate = 'approved'; else { rec.status = 'outdated'; rec.why = `${by} asked for changes: ${said}`; delete rec.gate; const hit = outdate(s, step, scope, rec.why); if (hit.length) console.log(`also outdated: ${hit.join(', ')}`); }

@@ -180,6 +180,18 @@ test('code that changed after the security review does not go live', () => {
   fs.writeFileSync(path.join(d, 'app.js'), '4'); g('commit', '-qam', 'three'); no(d, /changed after the security review/, 'record', 'production-launch', 'v1', file(d, text(step('production-launch'))));
 });
 
+test('your own product: no client is asked for, and the owner approves', () => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'own-')); assert.match(ok(d, 'init', 'Busbar stock'), /your own product, you approve[\s\S]*NEXT run client-brief/); assert.equal(until(d, 'delivery-roadmap').step.id, 'delivery-roadmap');
+  assert.equal(state(d).records['requirements-document@project'].gate, 'approved'); assert.match(ok(d, 'client', 'Shah Metals'), /./); assert.match(ok(d, 'status'), /for Shah Metals/);
+  const e = fs.mkdtempSync(path.join(os.tmpdir(), 'own-')); ok(e, 'init', 'Busbar stock'); until(e, 'requirements-document'); ok(e, 'record', 'requirements-document', 'project', file(e, text(step('requirements-document')))); assert.match(ok(e, 'next'), /approve requirements-document project: show the owner/); assert.doesNotMatch(ok(e, 'next'), /sent it/);
+  ok(e, 'reply', 'requirements-document', 'project', 'approved', 'Yes, build it', '--by', 'owner'); assert.match(ok(e, 'next'), /run delivery-roadmap/);
+});
+
+test('/arcvance builds at once: no setup question, no market check unless asked', () => {
+  const read = (f) => fs.readFileSync(path.join(repo, 'src/skills', f), 'utf8'); assert.match(read('arcvance/SKILL.md'), /Build it: the usual way, for every product[\s\S]*No setup questions, no market research/); assert.match(read('arc-deliver/SKILL.md'), /Ask nothing about setup/);
+  assert.match(read('arc-deliver/references/steps/project-setup.md'), /No question is asked/); assert.doesNotMatch(read('arc-setup/SKILL.md'), /Ask S1 and S2/);
+});
+
 test('the steps can be listed before a project exists', () => {
   const out = ok(fs.mkdtempSync(path.join(os.tmpdir(), 'none-')), 'steps'); assert.equal(out.trim().split('\n').length, STEPS.length); assert.match(out, /requirements-document \(per project, client approves\)/); assert.match(out, /test-cases \(per feature, not in a small job\)/);
 });

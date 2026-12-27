@@ -1,32 +1,34 @@
 ---
 name: arcvance
-description: "Arc Pilot, the one command to build with. A client project: brief, approvals, design, build, launch, incidents, reports. A new idea: checks if it exists worldwide, sizes the market, interviews, designs, builds. Use for /arcvance, client work, taking over a project, or to start, continue or check an idea."
+description: "Arc Pilot, the one command to build with. Say what to build: it drafts the brief, asks about the product, then requirements, five looks, screens, design, code, tests, security, launch. Also incidents, changes, reports, taking over code. A market check only when asked. Use for /arcvance, or to start or continue a project."
 effort: medium
 allowed-tools: Bash(node "${CLAUDE_SKILL_DIR}/scripts/arc.mjs" *), Bash(node "${CLAUDE_SKILL_DIR}/../arc-deliver/scripts/deliver.mjs" *)
 ---
 
 # Arc Pilot
 
-Run phase after phase until the owner says stop. Pause only for their answers, a conflict, the 15-answer review, a **Don't build it** or **Change it** verdict, and anything that leaves this computer, costs money or deletes. Talk and write in English.
+Run phase after phase until the owner says stop. Pause only for answers, a conflict, the 15-answer review, a **Don't build it** or **Change it** verdict, and anything that leaves this computer, costs money or deletes. Talk and write in English.
 
 Message: $ARGUMENTS
 
 - State tool, written `ARC` below: `node "${CLAUDE_SKILL_DIR}/scripts/arc.mjs"`. Type it in full, one per call
 - **Many calls, one message**, when they don't need each other's result, such as `ARC start` with its agent
 - Phase skills: `${CLAUDE_SKILL_DIR}/../arc-<phase>/SKILL.md`. Fixed questions: `${CLAUDE_SKILL_DIR}/references/standard-questions.md`
-- Agents read their own skill. Open only `arc-setup` and `arc-implement` yourself.
+- Open only `arc-setup` and `arc-implement` yourself.
 
-## Client project or new idea?
+## Which way?
 
-**Client project** (a client approves; an incident, change request, progress report or takeover; or `.arcvance/deliver/state.json` exists): read `${CLAUDE_SKILL_DIR}/../arc-deliver/SKILL.md` and follow it **instead of** this page. **New idea or feature**: go on here. Unclear, or both saved: ask.
+**Build it: the usual way, for every product**, own or a client's, new or with code, and incidents, changes, reports. Read `${CLAUDE_SKILL_DIR}/../arc-deliver/SKILL.md` now and follow it **instead of** this page. No setup questions, no market research; never ask which way.
+
+**Market check first**, the rest of this page, only when their words ask for it ("check the market", "does it exist?", "is it worth building?"), or `.arcvance/` holds an idea and no `deliver/state.json`.
 
 ## Start
 
-1. `ARC status`. `NO_SETUP`: read `arc-setup`, follow it, come back.
-2. `NO_IDENTITY`: ask them to set `git config user.email` (or run it with the email they give).
-3. `NOT_OWNER`: show where it stands and stop. The owner can hand over with `ARC owner <email>`.
-4. No idea yet: take it from the message or ask. Run `ARC doctor`, then ask question S3 (`standard-questions.md`), recommending what doctor suggests. `ARC new <short-name> "<their words>" --track <product|client|feature>`. `ARC track` changes it later. `REUSED SETUP`: say so. S3 says client project: see above.
-5. Several ideas: the one marked `*`, or the one named (`ARC use <name>`).
+1. `ARC status`. `NO_SETUP`: follow `arc-setup`, come back.
+2. `NO_IDENTITY`: ask for their email and set `git config user.email`.
+3. `NOT_OWNER`: show where it stands, stop. The owner hands over with `ARC owner <email>`.
+4. No idea yet: take it from the message or ask. Run `ARC doctor`. `ARC new <short-name> "<their words>" --track product`; `feature` when it belongs to this codebase, `client` for a team's own tool.
+5. Several ideas: the one marked `*`, or named (`ARC use <name>`).
 
 ## The loop
 
